@@ -786,6 +786,7 @@ def make_atem_logger_status(ip="", available=False, error=""):
         "fps": None,
         "generation": 0,
         "file": "",
+        "title": "",
         "last_closed_file": "",
         "error": str(error or ""),
     }
@@ -859,6 +860,7 @@ def normalize_atem_logger_status(payload, ip="", available=True):
         "fps": fps,
         "generation": generation,
         "file": str(payload.get("edl_file", "") or ""),
+        "title": str(payload.get("edl_title", "") or "").strip(),
         "last_closed_file": str(payload.get("edl_last_closed_file", "") or ""),
         "error": str(
             payload.get("edl_error", "")
@@ -2878,6 +2880,7 @@ th{color:#a8a8b5;font-size:14px;text-transform:uppercase;letter-spacing:1px;back
 .big{width:270px;height:66px;font-size:28px;border-radius:14px}
 .edl-status{display:flex;align-items:center;justify-content:center;gap:10px;width:534px;min-height:38px;margin:8px auto 0;padding:7px 14px;border:1px solid #555;border-radius:10px;background:#17171f;color:#bbb;font-size:17px;font-weight:bold;letter-spacing:.35px;box-shadow:0 7px 20px rgba(0,0,0,.2)}
 .edl-status-label{font-size:12px;letter-spacing:1.8px;opacity:.78}
+.edl-status [data-role="edl-text"]{min-width:0;overflow-wrap:anywhere}
 .edl-status.edl-active{border-color:rgba(76,230,132,.48);background:rgba(17,76,43,.72);color:#78ff9c;box-shadow:0 0 16px rgba(24,197,91,.18)}
 .edl-status.edl-idle{border-color:rgba(150,160,178,.26);background:rgba(35,38,47,.78);color:#bcc4d2}
 .edl-status.edl-working{border-color:rgba(255,210,74,.5);background:rgba(95,72,9,.68);color:#ffe071;box-shadow:0 0 16px rgba(255,210,74,.16)}
@@ -4403,7 +4406,8 @@ function applyEdlStatus(edl) {
   }
 
   if (edl.active && edl.file) {
-    setEdlStatus("edl-active", `${fpsText}AKTIVNÍ · ${edl.file}`);
+    const titleText = edl.title ? ` · ${edl.title}` : "";
+    setEdlStatus("edl-active", `${fpsText}AKTIVNÍ · ${edl.file}${titleText}`);
     return;
   }
 
